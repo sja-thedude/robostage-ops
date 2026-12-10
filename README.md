@@ -15,7 +15,7 @@ It is a concept demo built for a Product Developer role (software around robots)
 
 ## Demo video
 
-A 2:50 walkthrough is on the home page (Watch the demo). The first half is in Russian, with Russian and English subtitles, on the Russian interface in dark mode. The second half is in English, narrated by the author, on the English interface in light mode. It covers live pricing, the real-time console, emergency stop, double-booking detection and the robot API contract. The Russian narration is AI generated.
+A 2:50 walkthrough is on the home page (Watch the demo). Direct link: [robostage-ops.pages.dev/#video](https://robostage-ops.pages.dev/#video). The first half is in Russian, with Russian and English subtitles, on the Russian interface in dark mode. The second half is in English, narrated by the author, on the English interface in light mode. It covers live pricing, the real-time console, emergency stop, double-booking detection and the robot API contract. The Russian narration is AI generated.
 
 ## The problem it solves
 
