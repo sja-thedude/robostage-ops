@@ -376,6 +376,12 @@ function BookingEditor({ booking, all, onClose, onSave }: { booking: Booking | n
       }
     >
       <div className="grid gap-4 sm:grid-cols-2">
+        {clashes.length > 0 && (
+          <div role="alert" className="animate-fade flex items-start gap-3 rounded-2xl border border-bad/30 bg-bad-soft px-4 py-3 text-sm font-medium text-bad sm:col-span-2">
+            <Icon name="alert" className="mt-0.5 size-5 shrink-0" />
+            <span>{clashes.map((c) => t('bookings.draftConflict', { robot: robotName(c.robotId), ref: all.find((b) => b.id === c.otherId)?.ref ?? '' })).join(' ')}</span>
+          </div>
+        )}
         <Field id="be-customer" label={t('bookings.customer')} error={show('customer')}>
           <input id="be-customer" className="field" aria-invalid={!!show('customer') || undefined} value={d.customer} onChange={(e) => set('customer', e.target.value)} />
         </Field>
@@ -441,12 +447,6 @@ function BookingEditor({ booking, all, onClose, onSave }: { booking: Booking | n
           </div>
           {show('robotIds') && <p className="mt-1.5 text-sm text-bad">{show('robotIds')}</p>}
         </fieldset>
-        {clashes.length > 0 && (
-          <div role="alert" className="animate-fade flex items-start gap-3 rounded-2xl border border-bad/30 bg-bad-soft px-4 py-3 text-sm font-medium text-bad sm:col-span-2">
-            <Icon name="alert" className="mt-0.5 size-5 shrink-0" />
-            <span>{clashes.map((c) => t('bookings.draftConflict', { robot: robotName(c.robotId), ref: all.find((b) => b.id === c.otherId)?.ref ?? '' })).join(' ')}</span>
-          </div>
-        )}
         <Field id="be-status" label={t('bookings.status')}>
           <Select id="be-status" label={t('bookings.status')} value={d.status} onChange={(v) => set('status', v as BookingStatus)}>
             {STATUSES.map((s) => <option key={s} value={s}>{tk(`bookingStatus.${s}`)}</option>)}
