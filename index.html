@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>RoboStage Ops · Robot shows and rentals for live events</title>
+    <meta name="description" content="Book robot shows and robot rentals for events, malls, exhibitions and private parties, and run them live from an operator console. English and Russian." />
+    <meta name="theme-color" content="#f6f3ee" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c0b14" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="RoboStage Ops" />
+    <meta property="og:description" content="Robot shows and rentals for live events, with a real-time operator console." />
+    <meta property="og:url" content="https://robostage-ops.pages.dev/" />
+    <meta property="og:image" content="https://robostage-ops.pages.dev/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('rso.theme');
+          var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (dark) document.documentElement.classList.add('dark');
+          var p = new URLSearchParams(location.search).get('lang');
+          var l = p || localStorage.getItem('rso.lang');
+          if (l === 'ru') document.documentElement.lang = 'ru';
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
