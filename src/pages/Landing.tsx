@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import { useI18n, type MsgKey } from '../i18n'
 import { usePageMeta } from '../lib/usePageMeta'
 import { HeroStage } from '../components/art/HeroStage'
@@ -28,6 +29,22 @@ export default function Landing() {
   usePageMeta('meta.title', 'meta.description', true)
   const [preset, setPreset] = useState<BookingPreset | null>(null)
   const [demoOpen, setDemoOpen] = useState(false)
+  const { hash } = useLocation()
+
+  // Deep link: /#video (or /?lang=ru#video) opens the demo player.
+  useEffect(() => {
+    if (hash === '#video' || hash === '#demo') {
+      const t = setTimeout(() => setDemoOpen(true), 500)
+      return () => clearTimeout(t)
+    }
+  }, [hash])
+
+  const closeDemo = () => {
+    setDemoOpen(false)
+    if (window.location.hash === '#video' || window.location.hash === '#demo') {
+      window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search)
+    }
+  }
 
   const choose = (p: BookingPreset) => {
     setPreset({ ...p, nonce: Date.now() })
@@ -84,7 +101,7 @@ export default function Landing() {
       </div>
 
       {/* DEMO */}
-      <section id="demo" className="container-x scroll-mt-24 pt-24">
+      <section id="video" className="container-x scroll-mt-24 pt-24">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
           <Reveal>
             <button
@@ -348,7 +365,7 @@ export default function Landing() {
         </div>
       </section>
 
-      <DemoVideoModal open={demoOpen} onClose={() => setDemoOpen(false)} />
+      <DemoVideoModal open={demoOpen} onClose={closeDemo} />
 
       {/* CTA */}
       <section className="container-x">
