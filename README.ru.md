@@ -1,5 +1,7 @@
 # RoboStage Ops
 
+**Демо: [robostage-ops.pages.dev/?lang=ru](https://robostage-ops.pages.dev/?lang=ru)**
+
 [English version](README.md)
 
 Двуязычное (английский и русский) веб-приложение для компании, которая проводит робот-шоу и сдаёт роботов в аренду для мероприятий. В нём две части:

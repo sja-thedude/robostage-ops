@@ -1,5 +1,7 @@
 # RoboStage Ops
 
+**Live demo: [robostage-ops.pages.dev](https://robostage-ops.pages.dev)** · [Русская версия: ?lang=ru](https://robostage-ops.pages.dev/?lang=ru)
+
 [Русская версия](README.ru.md)
 
 A bilingual (English and Russian) web app for a company that runs robot shows and rents robots out for live events. It has two sides:
