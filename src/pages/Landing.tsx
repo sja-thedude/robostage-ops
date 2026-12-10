@@ -10,6 +10,7 @@ import { Icon } from '../components/ui/Icon'
 import { PACKAGES, RENTAL_RATES_AED } from '../lib/pricing'
 import { ROBOTS } from '../data/seed'
 import { BookingForm, type BookingPreset } from './BookingForm'
+import { DemoVideoModal, DEMO_POSTER } from '../components/DemoVideo'
 import type { PackageId, RentalPeriod } from '../models'
 
 function SectionHead({ eyebrow, title, subtitle, center = false }: { eyebrow: string; title: string; subtitle?: string; center?: boolean }) {
@@ -26,6 +27,7 @@ export default function Landing() {
   const { t, money, tp, num } = useI18n()
   usePageMeta('meta.title', 'meta.description', true)
   const [preset, setPreset] = useState<BookingPreset | null>(null)
+  const [demoOpen, setDemoOpen] = useState(false)
 
   const choose = (p: BookingPreset) => {
     setPreset({ ...p, nonce: Date.now() })
@@ -51,7 +53,7 @@ export default function Landing() {
             </p>
             <div className="animate-rise mt-9 flex flex-wrap gap-3" style={{ animationDelay: '240ms' }}>
               <ButtonLink to="/#book" size="lg" iconRight="arrowRight">{t('hero.ctaBook')}</ButtonLink>
-              <ButtonLink to="/#packages" size="lg" variant="secondary">{t('hero.ctaPackages')}</ButtonLink>
+              <Button size="lg" variant="secondary" icon="play" onClick={() => setDemoOpen(true)}>{t('demo.watch')}</Button>
             </div>
             <dl className="animate-rise mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-line pt-8" style={{ animationDelay: '320ms' }}>
               {([1, 2, 3] as const).map((n) => (
@@ -80,6 +82,60 @@ export default function Landing() {
           ))}
         </div>
       </div>
+
+      {/* DEMO */}
+      <section id="demo" className="container-x scroll-mt-24 pt-24">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
+          <Reveal>
+            <button
+              type="button"
+              onClick={() => setDemoOpen(true)}
+              className="group relative block w-full overflow-hidden rounded-[1.75rem] bg-stage shadow-lift ring-1 ring-white/10"
+              aria-label={`${t('demo.watch')} (${t('demo.length')})`}
+            >
+              <img src={DEMO_POSTER} alt={t('demo.posterAlt')} loading="lazy" width={1280} height={720} className="aspect-video w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+              <span className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+              <span className="absolute inset-0 grid place-items-center">
+                <span className="relative grid size-20 place-items-center rounded-full bg-accent text-on-accent shadow-[0_10px_40px_-6px_var(--accent)] transition-transform duration-300 group-hover:scale-110 sm:size-24">
+                  <span className="absolute inset-0 animate-pulse-ring rounded-full bg-accent" />
+                  <Icon name="play" className="relative size-8 translate-x-0.5 sm:size-10" />
+                </span>
+              </span>
+              <span className="absolute bottom-4 left-4 flex gap-2 font-mono text-xs font-bold">
+                <span className="rounded-full bg-accent px-3 py-1.5 text-on-accent">RU</span>
+                <span className="rounded-full bg-white/15 px-3 py-1.5 text-white backdrop-blur">EN</span>
+              </span>
+              <span className="absolute bottom-4 right-4 rounded-full bg-black/60 px-3 py-1.5 font-mono text-xs font-bold text-white backdrop-blur">{t('demo.length')}</span>
+            </button>
+          </Reveal>
+          <Reveal delay={120}>
+            <p className="eyebrow">{t('demo.eyebrow')}</p>
+            <h2 className="mt-3 text-3xl font-semibold sm:text-4xl">{t('demo.title')}</h2>
+            <p className="mt-4 text-lg text-ink-2">{t('demo.text')}</p>
+            <ol className="mt-6 space-y-3">
+              {(['p1', 'p2'] as const).map((k, i) => (
+                <li key={k} className="flex gap-4 rounded-2xl border border-line bg-raised p-4">
+                  <span className={`grid size-9 shrink-0 place-items-center rounded-full font-mono text-sm font-bold ${i === 0 ? 'bg-accent text-on-accent' : 'bg-sunken text-ink'}`}>{i + 1}</span>
+                  <span>
+                    <span className="block font-semibold">{t(`demo.${k}Title` as MsgKey)}</span>
+                    <span className="block text-sm text-ink-2">{t(`demo.${k}Text` as MsgKey)}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-6 text-sm font-semibold">{t('demo.covers')}</p>
+            <ul className="mt-2 grid gap-2 text-sm text-ink-2 sm:grid-cols-2">
+              {(['c1', 'c2', 'c3', 'c4'] as const).map((k) => (
+                <li key={k} className="flex gap-2"><Icon name="check" className="mt-0.5 size-4 shrink-0 text-accent-ink" />{t(`demo.${k}` as MsgKey)}</li>
+              ))}
+            </ul>
+            <div className="mt-7 flex flex-wrap items-center gap-4">
+              <Button icon="play" onClick={() => setDemoOpen(true)}>{t('demo.watch')}</Button>
+              <span className="text-xs text-ink-3">{t('demo.note')}</span>
+            </div>
+          </Reveal>
+        </div>
+      </section>
 
       {/* USE CASES */}
       <section id="services" className="container-x scroll-mt-24 py-24">
@@ -291,6 +347,8 @@ export default function Landing() {
           </div>
         </div>
       </section>
+
+      <DemoVideoModal open={demoOpen} onClose={() => setDemoOpen(false)} />
 
       {/* CTA */}
       <section className="container-x">

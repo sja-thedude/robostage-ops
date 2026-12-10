@@ -11,6 +11,10 @@ It is a concept demo built for a Product Developer role (software around robots)
 
 ![Home page](docs/screenshots/home.png)
 
+## Demo video
+
+A 2:23 walkthrough is on the home page (Watch the demo). The first half is in Russian, with Russian and English subtitles, on the Russian interface in dark mode. The second half is in English on the English interface in light mode. It covers live pricing, the real-time console, emergency stop, double-booking detection and the robot API contract. The Russian narration is AI generated.
+
 ## The problem it solves
 
 Robot entertainment companies usually run on spreadsheets, chat threads and a remote control per robot. That breaks down at a live event: nobody sees all robots at once, double bookings are found on the day, and overdue rentals are chased by memory. RoboStage Ops puts booking, live operation and money in one place, and defines the contract the product needs from the robots so the platform team can build against it.
